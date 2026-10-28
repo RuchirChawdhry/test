@@ -21,7 +21,9 @@ REPOSITORY = "RuchirChawdhry/test"
 PUBLISHER = "RuchirChawdhry"
 
 
-def generate_manifests(executable: Path, output_dir: Path, project_file: Path) -> dict[str, Path]:
+def generate_manifests(
+    executable: Path, output_dir: Path, project_file: Path, *, release_base_url: str | None = None
+) -> dict[str, Path]:
     executable = Path(executable)
     if executable.name != "markbox.exe":
         raise ValueError("The portable Windows executable must be named markbox.exe")
@@ -34,7 +36,8 @@ def generate_manifests(executable: Path, output_dir: Path, project_file: Path) -
         raise ValueError(f"Invalid package version: {version!r}")
     description = str(metadata["description"])
     sha = hashlib.sha256(executable.read_bytes()).hexdigest()
-    url = f"https://github.com/{REPOSITORY}/releases/download/v{version}/markbox.exe"
+    base = release_base_url or f"https://github.com/{REPOSITORY}/releases/download"
+    url = f"{base.rstrip('/')}/v{version}/markbox.exe"
     repo_url = f"https://github.com/{REPOSITORY}"
 
     output_dir = Path(output_dir)
@@ -54,7 +57,7 @@ def generate_manifests(executable: Path, output_dir: Path, project_file: Path) -
         "autoupdate": {
             "architecture": {
                 "64bit": {
-                    "url": f"https://github.com/{REPOSITORY}/releases/download/v$version/markbox.exe"
+                    "url": f"{base.rstrip('/')}/v$version/markbox.exe"
                 }
             }
         },
@@ -116,8 +119,11 @@ def main() -> None:
     parser.add_argument("--exe", type=Path, default=Path("dist/windows/markbox.exe"))
     parser.add_argument("--out", type=Path, default=Path("dist/manifests"))
     parser.add_argument("--project", type=Path, default=Path("pyproject.toml"))
+    parser.add_argument("--release-base-url", help="Override the release asset root for integration testing")
     args = parser.parse_args()
-    files = generate_manifests(args.exe, args.out, args.project)
+    files = generate_manifests(
+        args.exe, args.out, args.project, release_base_url=args.release_base_url
+    )
     print(json.dumps({name: str(path) for name, path in files.items()}, indent=2))
 
 
