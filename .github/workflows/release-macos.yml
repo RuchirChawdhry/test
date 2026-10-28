@@ -4,7 +4,8 @@ on:
   pull_request:
     paths:
       - ".github/workflows/release-macos.yml"
-      - "scripts/homebrew*"
+      - "scripts/homebrew_tap.py"
+      - "scripts/homebrew_e2e.py"
       - "scripts/markbox_entry.py"
       - "tests/test_homebrew_tap.py"
       - "pyproject.toml"
