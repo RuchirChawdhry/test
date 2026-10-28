@@ -2,13 +2,13 @@
 
 from pathlib import Path
 
-from ruamel.yaml import YAML
-
 
 WORKFLOW = Path(__file__).resolve().parents[1] / ".github" / "workflows" / "ci.yml"
 
 
 def _config() -> dict:
+    from ruamel.yaml import YAML
+
     return YAML(typ="safe").load(WORKFLOW.read_text(encoding="utf-8"))
 
 
