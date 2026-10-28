@@ -29,7 +29,7 @@ def test_credentials_are_only_available_to_publish_job():
     assert build["permissions"] == {"contents": "read"}
     assert publish["permissions"]["id-token"] == "write"
     assert publish["needs"] == "build"
-    assert publish["environment"]["name"] == "pypi"
+    assert "environment" not in publish  # GitHub Free private repos have no environments
 
 
 def test_build_checks_version_and_main_branch_before_upload():
