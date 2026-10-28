@@ -2,6 +2,15 @@ name: Package Windows CLI for Scoop and WinGet
 
 on:
   pull_request:
+    paths:
+      - ".github/workflows/release-windows.yml"
+      - "scripts/windows_manifests.py"
+      - "scripts/scoop*.py"
+      - "scripts/markbox_entry.py"
+      - "tests/test_windows*.py"
+      - "tests/test_scoop*.py"
+      - "pyproject.toml"
+      - "src/**"
   workflow_dispatch:
   push:
     tags: ["v*"]
