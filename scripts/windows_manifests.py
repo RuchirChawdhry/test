@@ -15,7 +15,6 @@ from pathlib import Path
 
 from ruamel.yaml import YAML
 
-
 MANIFEST_VERSION = "1.10.0"
 IDENTIFIER = "RuchirChawdhry.Markbox"
 REPOSITORY = "RuchirChawdhry/test"
