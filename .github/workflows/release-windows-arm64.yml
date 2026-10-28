@@ -1,0 +1,56 @@
+name: Native Windows ARM64 packaging
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/release-windows-arm64.yml"
+      - "scripts/check_pe_machine.py"
+      - "scripts/windows_manifests.py"
+      - "tests/test_windows_arm64.py"
+      - "src/**"
+      - "pyproject.toml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows_arm64:
+    runs-on: windows-11-arm
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+        with:
+          enable-cache: false
+      - name: Install native Python
+        run: uv python install 3.12
+      - name: Validate native interpreter architecture
+        run: |
+          uv run --python 3.12 python -c "import platform; assert platform.machine().upper() in ('ARM64', 'AARCH64'), platform.machine()"
+      - name: Test ARM64 manifest and PE contracts
+        run: uv run --python 3.12 pytest -q tests/test_windows_arm64.py
+      - name: Build native ARM64 CLI
+        run: |
+          uv run --python 3.12 --with pyinstaller pyinstaller --noconfirm --clean --onefile --name markbox-arm64 --distpath dist/windows-arm64 scripts/markbox_entry.py
+      - name: Validate PE architecture and executable
+        run: |
+          uv run --python 3.12 python scripts/check_pe_machine.py dist/windows-arm64/markbox-arm64.exe --expect arm64
+          & .\dist\windows-arm64\markbox-arm64.exe --help
+          if ($LASTEXITCODE -ne 0) { throw "markbox-arm64.exe --help failed" }
+      - name: Generate ARM64-only Scoop and WinGet manifests
+        run: |
+          uv run --python 3.12 python scripts/windows_manifests.py --exe dist/windows-arm64/markbox-arm64.exe --primary-arch arm64 --out dist/manifests-arm64
+      - name: Upload native ARM64 assets
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows-native-arm64
+          path: |
+            dist/windows-arm64/
+            dist/manifests-arm64/
+          retention-days: 7
+          if-no-files-found: error
