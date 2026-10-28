@@ -1,13 +1,12 @@
 name: CI
 
-# PR branches run once via pull_request; direct pushes are checked on main.
+# Feature branches are checked by PR only, preventing duplicate push runs.
 on:
   push:
     branches: [main]
   pull_request:
   workflow_dispatch:
 
-# Discard outdated runs for a PR or branch when newer commits arrive.
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
@@ -17,15 +16,35 @@ permissions:
 
 jobs:
   quality:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
-      - name: Install Python and project
-        run: |
-          uv python install 3.12
-          uv sync --python 3.12
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10
+        with:
+          enable-cache: false
+
+      - name: Install supported Python versions
+        run: uv python install 3.11 3.12 3.13 3.14
+
       - name: Lint
-        run: uv run ruff check .
-      - name: Test
-        run: uv run pytest -q
+        run: uv run --python 3.12 ruff check .
+
+      # One GitHub-hosted job instead of four independently billed matrix jobs.
+      # Continue testing remaining interpreters after a failure, then fail once.
+      - name: Test supported Python versions
+        run: |
+          failed=0
+          for version in 3.11 3.12 3.13 3.14; do
+            echo "::group::Python ${version}"
+            if uv run --python "$version" pytest -q; then
+              echo "PASS Python ${version}"
+            else
+              echo "FAIL Python ${version}"
+              failed=1
+            fi
+            echo "::endgroup::"
+          done
+          exit "$failed"
