@@ -23,7 +23,7 @@ from scripts.windows_manifests import generate_manifests
 
 def command(*args: str, env: dict[str, str] | None = None) -> None:
     print("+", " ".join(args), flush=True)
-    subprocess.run(args, check=True, env=env)
+    subprocess.run(args, check=True, env=env, timeout=120)
 
 
 def scoop_command(env: dict[str, str], *args: str) -> None:
