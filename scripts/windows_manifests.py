@@ -22,13 +22,28 @@ PUBLISHER = "RuchirChawdhry"
 
 
 def generate_manifests(
-    executable: Path, output_dir: Path, project_file: Path, *, release_base_url: str | None = None
+    executable: Path,
+    output_dir: Path,
+    project_file: Path,
+    *,
+    release_base_url: str | None = None,
+    arm64_executable: Path | None = None,
+    primary_arch: str = "x64",
 ) -> dict[str, Path]:
     executable = Path(executable)
-    if executable.name != "markbox.exe":
-        raise ValueError("The portable Windows executable must be named markbox.exe")
+    if primary_arch not in ("x64", "arm64"):
+        raise ValueError(f"Unexpected primary Windows architecture: {primary_arch}")
+    expected_name = "markbox.exe" if primary_arch == "x64" else "markbox-arm64.exe"
+    if executable.name != expected_name:
+        raise ValueError(f"The portable Windows executable must be named {expected_name}")
     if not executable.is_file() or executable.stat().st_size == 0:
         raise ValueError("Windows executable is missing or empty")
+    if arm64_executable is not None:
+        arm64_executable = Path(arm64_executable)
+        if primary_arch != "x64" or arm64_executable.name != "markbox-arm64.exe":
+            raise ValueError("Only x64+markbox-arm64.exe dual architecture builds are supported")
+        if not arm64_executable.is_file() or arm64_executable.stat().st_size == 0:
+            raise ValueError("ARM64 Windows executable is missing or empty")
 
     metadata = tomllib.loads(Path(project_file).read_text(encoding="utf-8"))["project"]
     version = str(metadata["version"])
@@ -37,8 +52,31 @@ def generate_manifests(
     description = str(metadata["description"])
     sha = hashlib.sha256(executable.read_bytes()).hexdigest()
     base = release_base_url or f"https://github.com/{REPOSITORY}/releases/download"
-    url = f"{base.rstrip('/')}/v{version}/markbox.exe"
+    url = f"{base.rstrip('/')}/v{version}/{executable.name}"
     repo_url = f"https://github.com/{REPOSITORY}"
+
+    def scoop_entry(arch: str, exe: Path) -> dict:
+        digest = hashlib.sha256(exe.read_bytes()).hexdigest()
+        entry = {"url": f"{base.rstrip('/')}/v{version}/{exe.name}", "hash": digest}
+        if arch == "arm64":
+            entry["bin"] = [[exe.name, "markbox"]]
+        return entry
+
+    architectures = {"64bit": scoop_entry("64bit", executable)} if primary_arch == "x64" else {}
+    installers = [{
+        "Architecture": "x64" if primary_arch == "x64" else "arm64",
+        "InstallerUrl": url,
+        "InstallerSha256": sha.upper(),
+    }]
+    if primary_arch == "arm64":
+        architectures["arm64"] = scoop_entry("arm64", executable)
+    elif arm64_executable is not None:
+        architectures["arm64"] = scoop_entry("arm64", arm64_executable)
+        installers.append({
+            "Architecture": "arm64",
+            "InstallerUrl": f"{base.rstrip('/')}/v{version}/{arm64_executable.name}",
+            "InstallerSha256": hashlib.sha256(arm64_executable.read_bytes()).hexdigest().upper(),
+        })
 
     output_dir = Path(output_dir)
     scoop_path = output_dir / "scoop" / "markbox.json"
@@ -51,14 +89,13 @@ def generate_manifests(
         "description": description,
         "homepage": repo_url,
         "license": "Proprietary",
-        "architecture": {"64bit": {"url": url, "hash": sha}},
-        "bin": "markbox.exe",
+        "architecture": architectures,
+        **({"bin": "markbox.exe"} if primary_arch == "x64" else {}),
         "checkver": {"github": repo_url},
         "autoupdate": {
             "architecture": {
-                "64bit": {
-                    "url": f"{base.rstrip('/')}/v$version/markbox.exe"
-                }
+                arch: {"url": f"{base.rstrip('/')}/v$version/{'markbox-arm64.exe' if arch == 'arm64' else 'markbox.exe'}"}
+                for arch in architectures
             }
         },
     }
@@ -80,11 +117,7 @@ def generate_manifests(
             "PackageVersion": version,
             "InstallerType": "portable",
             "Commands": ["markbox"],
-            "Installers": [{
-                "Architecture": "x64",
-                "InstallerUrl": url,
-                "InstallerSha256": sha.upper(),
-            }],
+            "Installers": installers,
             "ManifestType": "installer",
             "ManifestVersion": MANIFEST_VERSION,
         }),
@@ -120,9 +153,14 @@ def main() -> None:
     parser.add_argument("--out", type=Path, default=Path("dist/manifests"))
     parser.add_argument("--project", type=Path, default=Path("pyproject.toml"))
     parser.add_argument("--release-base-url", help="Override the release asset root for integration testing")
+    parser.add_argument("--arm64-exe", type=Path, help="Optional second native Windows executable")
+    parser.add_argument("--primary-arch", default="x64", choices=("x64", "arm64"))
     args = parser.parse_args()
     files = generate_manifests(
-        args.exe, args.out, args.project, release_base_url=args.release_base_url
+        args.exe, args.out, args.project,
+        release_base_url=args.release_base_url,
+        arm64_executable=args.arm64_exe,
+        primary_arch=args.primary_arch,
     )
     print(json.dumps({name: str(path) for name, path in files.items()}, indent=2))
 
