@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Install Python and project
+        run: |
+          uv python install 3.12
+          uv sync --python 3.12
+      - name: Lint
+        run: uv run ruff check .
+      - name: Test
+        run: uv run pytest -q
