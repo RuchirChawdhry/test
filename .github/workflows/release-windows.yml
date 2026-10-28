@@ -47,6 +47,11 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "markbox.exe --help failed" }
       - name: Generate Scoop and WinGet manifests
         run: uv run --python 3.12 python scripts/windows_manifests.py --exe dist/windows/markbox.exe --out dist/manifests
+      # Validates the real Scoop installation contract using a disposable
+      # local Git bucket + temporary HTTP server, never a public release.
+      - name: End-to-end Scoop bucket install and upgrade
+        run: uv run --python 3.12 python -m scripts.scoop_e2e --exe dist/windows/markbox.exe
+
       - name: Upload portable Windows package and manifests
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
