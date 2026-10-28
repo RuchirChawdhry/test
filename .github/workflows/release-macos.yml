@@ -1,0 +1,93 @@
+name: Package macOS CLI and test Homebrew
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/release-macos.yml"
+      - "scripts/homebrew*"
+      - "scripts/markbox_entry.py"
+      - "tests/test_homebrew_tap.py"
+      - "pyproject.toml"
+      - "src/**"
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: macos-package-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  macos:
+    runs-on: macos-15
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+        with:
+          enable-cache: false
+      - name: Install Python
+        run: uv python install 3.12
+      - name: Verify tagged release version and main branch
+        if: github.event_name == 'push'
+        run: |
+          uv run --no-project --python 3.12 python scripts/check_release_tag.py "$GITHUB_REF_NAME"
+          git fetch --no-tags origin main:refs/remotes/origin/main
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+      - name: Check Homebrew packaging tests
+        run: uv run --python 3.12 pytest -q tests/test_homebrew_tap.py
+      - name: Build native Apple Silicon standalone CLI
+        run: |
+          uv run --python 3.12 --with pyinstaller pyinstaller \
+            --noconfirm --clean --onefile --name markbox \
+            --distpath dist/macos scripts/markbox_entry.py
+          ./dist/macos/markbox --help
+      - name: Generate Homebrew archive and formula
+        run: uv run --python 3.12 python -m scripts.homebrew_tap --exe dist/macos/markbox --out dist/homebrew
+      - name: End-to-end Homebrew tap install and upgrade
+        run: uv run --python 3.12 python -m scripts.homebrew_e2e --exe dist/macos/markbox
+      - name: Upload Homebrew package and formula
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: markbox-macos-arm64
+          path: |
+            dist/macos/markbox
+            dist/homebrew/
+          retention-days: 7
+          if-no-files-found: error
+
+  release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: macos
+    runs-on: ubuntu-slim
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: markbox-macos-arm64
+          path: dist/
+      - name: Create GitHub Release or attach macOS package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="$GITHUB_REF_NAME"
+          if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$tag" --verify-tag --generate-notes \
+              --title "$tag" --repo "$GITHUB_REPOSITORY" ||
+              gh release view "$tag" --repo "$GITHUB_REPOSITORY"
+          fi
+          gh release upload "$tag" \
+            dist/homebrew/markbox-macos-arm64.tar.gz \
+            dist/homebrew/Formula/markbox.rb \
+            --clobber --repo "$GITHUB_REPOSITORY"
