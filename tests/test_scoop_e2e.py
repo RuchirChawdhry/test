@@ -83,4 +83,4 @@ def test_windows_workflow_exercises_real_scoop_on_pull_requests():
     assert "End-to-end Scoop bucket install and upgrade" in names
     idx = names.index("End-to-end Scoop bucket install and upgrade")
     assert idx < names.index("Upload portable Windows package and manifests")
-    assert "scripts/scoop_e2e.py" in steps[idx]["run"]
+    assert "scripts.scoop_e2e" in steps[idx]["run"]
