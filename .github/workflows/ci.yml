@@ -1,8 +1,16 @@
 name: CI
 
+# PR branches run once via pull_request; direct pushes are checked on main.
 on:
   push:
+    branches: [main]
   pull_request:
+  workflow_dispatch:
+
+# Discard outdated runs for a PR or branch when newer commits arrive.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
