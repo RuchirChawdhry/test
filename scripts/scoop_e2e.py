@@ -134,7 +134,10 @@ def main() -> None:
             verify_installed(scoop_dir, "0.1.0")
 
             prepare_version("0.1.1")
-            scoop_command(env, "update")
+            # Scoop refreshes bucket Git remotes during its normal global
+            # update. Pull our isolated fixture directly to avoid also fetching
+            # Scoop's unrelated GitHub upstream, which can fail on CI network.
+            command("git", "-C", str(scoop_dir / "buckets" / "e2e"), "pull", "--ff-only")
             scoop_command(env, "update", "markbox")
             verify_installed(scoop_dir, "0.1.1")
 
