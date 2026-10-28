@@ -79,7 +79,7 @@ def main() -> None:
             run("git", "-C", str(publisher), "config", "user.email", "homebrew-source@example.invalid")
             run("git", "-C", str(publisher), "remote", "add", "origin", str(remote))
 
-            formula = create_source_formula(
+            create_source_formula(
                 source, publisher, project, resources, base_url=origin
             )
             run("git", "-C", str(publisher), "add", "Formula/markbox.rb")
