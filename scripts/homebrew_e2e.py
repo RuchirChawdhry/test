@@ -110,7 +110,7 @@ def main() -> None:
             assert "0.1.1" in run("brew", "list", "--versions", FORMULA, env=env)
             run("markbox", "--help", env=env)
 
-            run("brew", "uninstall", FORMULA, env=env)
+            run("brew", "uninstall", "--force", FORMULA, env=env)
             if run("brew", "list", "--formula", env=env).splitlines().count("markbox"):
                 raise AssertionError("Uninstall left markbox installed")
             print(
