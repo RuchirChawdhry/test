@@ -129,7 +129,7 @@ def main() -> None:
                 "if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }",
                 env=env,
             )
-            scoop_command(env, "bucket", "add", "e2e", str(bucket_remote))
+            scoop_command(env, "bucket", "add", "e2e", bucket_remote.as_uri())
             scoop_command(env, "install", "e2e/markbox")
             verify_installed(scoop_dir, "0.1.0")
 
