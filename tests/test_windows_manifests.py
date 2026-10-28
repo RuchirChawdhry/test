@@ -71,5 +71,5 @@ def test_versions_come_from_pyproject_not_build_command(tmp_path):
     executable.write_bytes(b"MZsample")
     paths = generate_manifests(executable, tmp_path / "manifests", project)
     installer_path = paths["winget-installer"]
-    assert "/0.1.0/" in str(installer_path)
+    assert "0.1.0" in installer_path.parts
     assert "v0.1.0/markbox.exe" in installer_path.read_text(encoding="utf-8")
