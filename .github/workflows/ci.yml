@@ -48,3 +48,25 @@ jobs:
             echo "::endgroup::"
           done
           exit "$failed"
+
+      # Package smoke test: build, inspect, then install the produced wheel in
+      # a fresh environment (not the project's editable checkout).
+      - name: Build distributions
+        run: uv build --out-dir dist
+
+      - name: Verify distribution metadata
+        run: uv run --python 3.12 python scripts/verify_dist.py
+
+      - name: Smoke-test installed wheel
+        run: |
+          uv venv --python 3.12 /tmp/markbox-wheel-venv
+          uv pip install --python /tmp/markbox-wheel-venv/bin/python dist/*.whl
+          /tmp/markbox-wheel-venv/bin/markbox --help
+
+      - name: Upload Python distributions
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: markbox-distributions
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
