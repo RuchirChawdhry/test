@@ -1,38 +1,85 @@
-# Markbox 🔖
+<!-- Profile redesign prototype. Main remains untouched. Transfer README.md + assets/ to RuchirChawdhry/RuchirChawdhry if adopted. -->
 
-A tiny, local-first bookmark manager for the terminal. This is a **sample GitHub integration project** with real persistence, tests, and CI. No account, server, or database daemon required.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-hero-light.svg">
+  <img src="./assets/profile-hero-light.svg" alt="Ruchir Chawdhry. Software, systems, and automation. Building simple tools for complex workflows." width="100%">
+</picture>
 
-**Stack:** Python 3.11+, [uv](https://docs.astral.sh/uv/), [Cyclopts](https://cyclopts.readthedocs.io/), Rich, ruamel.yaml, pytest, Ruff.
+<p align="center">
+  <a href="https://github.com/RuchirChawdhry?tab=repositories"><strong>Explore repositories</strong></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://linkedin.com/in/RuchirChawdhry">LinkedIn</a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://github.com/RuchirChawdhry?tab=stars">Curated finds</a>
+</p>
 
-## Install and run
+<br>
 
-```bash
-uv sync
-uv run markbox --help
-uv run markbox add https://python.org --title "Python" --tags dev,docs
-uv run markbox add https://docs.astral.sh/uv/ --title "uv" --tags dev
-uv run markbox list
-uv run markbox search docs
-uv run markbox stats
+### A little about me
+
+I build **small, useful software** at the intersection of developer tooling, automation, and operating systems. I care about responsive interfaces, dependable workflows, and designs that remove steps instead of adding them.
+
+The guiding idea: **less ceremony, more capability.**
+
+<br>
+
+### Selected work
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <sub>01 / DEVELOPER EXPERIENCE</sub>
+      <h3><a href="https://github.com/RuchirChawdhry/template-python-cli">template-python-cli ↗</a></h3>
+      <p>An opinionated, agent-ready starting point for fast Python command-line tools.</p>
+      <p><code>Python</code> <code>uv</code> <code>Cyclopts</code> <code>pytest</code></p>
+    </td>
+    <td width="50%" valign="top">
+      <sub>02 / WINDOWS TOOLING</sub>
+      <h3><a href="https://github.com/RuchirChawdhry/windows-bootstrap">windows-bootstrap ↗</a></h3>
+      <p>Repeatable Windows provisioning, configuration, and workstation setup.</p>
+      <p><code>PowerShell</code> <code>Scoop</code> <code>YAML</code></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <sub>03 / DISTRIBUTION</sub>
+      <h3><a href="https://github.com/RuchirChawdhry/scoop-bucket">scoop-bucket ↗</a></h3>
+      <p>A personal package bucket with automated version checks and review-first updates.</p>
+      <p><code>Scoop</code> <code>GitHub Actions</code></p>
+    </td>
+    <td width="50%" valign="top">
+      <sub>04 / AUTOMATION INFRASTRUCTURE</sub>
+      <h3><a href="https://github.com/RuchirChawdhry/ci-workflows">ci-workflows ↗</a></h3>
+      <p>A home for reusable CI conventions and shared GitHub Actions workflows.</p>
+      <p><code>CI/CD</code> <code>GitHub Actions</code></p>
+    </td>
+  </tr>
+</table>
+
+<br>
+
+### Currently exploring
+
+```text
+> focus --now
+  [01] Native Windows capabilities and practical desktop tooling
+  [02] Agent-friendly CLIs and repeatable workflows
+  [03] Lean infrastructure and software distribution
 ```
 
-For scripts and agents, every command also accepts `--json`:
+### The workbench
 
-```bash
-uv run markbox list --json
-uv run markbox add https://example.org --tags sample --json
-uv run markbox remove BOOKMARK_ID --json
-```
+**Languages & scripting** &nbsp; Python · PowerShell · JavaScript / TypeScript · Shell
 
-Bookmarks are stored in `~/.local/share/markbox/bookmarks.yaml`, unless you set `XDG_DATA_HOME` or `MARKBOX_DB` (explicit file path).
+**Tools & platforms** &nbsp; Windows · Linux · GitHub Actions · Docker · uv · pytest
 
-## Test and lint
+**Principles** &nbsp; Simple interfaces · Testable modules · Fast feedback · Automation-first
 
-```bash
-uv run pytest -q
-uv run ruff check .
-```
+<br>
 
-The code separates the storage/domain operations (`src/markbox/store.py`) from the terminal interface (`src/markbox/cli.py`). The acceptance tests were committed **before** implementation as a simple test-driven development demonstration.
+<p align="center">
+  <sub>Good tools should make the complicated feel ordinary.</sub>
+</p>
 
-Data is written with an atomic replace to avoid partially written files. This example is intended for single-process use, not simultaneous writers.
+<!-- Sandbox only: the original Markbox project documentation is in docs/markbox-original-readme.md -->

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="350" viewBox="0 0 1200 350" role="img" aria-labelledby="title description">
+<title id="title">Ruchir Chawdhry</title>
+<desc id="description">Software, systems and automation. A minimal developer portfolio banner with a terminal illustration.</desc>
+<defs>
+  <linearGradient id="surface" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F3F7FC"/><stop offset="1" stop-color="#E7F1FA"/></linearGradient>
+  <linearGradient id="line" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#156CB7"/><stop offset="1" stop-color="#168A78"/></linearGradient>
+  <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="1" fill="#D7E4F1" opacity=".62"/></pattern>
+  <clipPath id="bounds"><rect x="1" y="1" width="1198" height="348" rx="24"/></clipPath>
+</defs>
+<rect x="0.5" y="0.5" width="1199" height="349" rx="24" fill="url(#surface)" stroke="#D5E2F0"/>
+<g clip-path="url(#bounds)">
+  <rect x="735" y="0" width="465" height="350" fill="url(#dots)"/>
+  <circle cx="1004" cy="170" r="205" fill="#CDE5FA" opacity=".38"/>
+  <path d="M0 334 H1200" stroke="#BFD3E6" />
+  <rect x="0" y="333" width="196" height="3" fill="url(#line)"/>
+</g>
+<rect x="65" y="40" width="38" height="38" rx="10" fill="#E0EDF9" stroke="#D5E2F0"/>
+<text x="84" y="65" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="750" letter-spacing="-.7" fill="#156CB7">RC</text>
+<text x="117" y="64" font-family="Consolas,Menlo,monospace" font-size="13" letter-spacing="1.45" fill="#57708A">R U C H I R  /  D E V</text>
+<text x="65" y="154" font-family="Segoe UI,Arial,sans-serif" font-size="59" font-weight="750" letter-spacing="-2.5" fill="#132136">Ruchir Chawdhry</text>
+<text x="67" y="207" font-family="Segoe UI,Arial,sans-serif" font-size="26" font-weight="500" fill="#156CB7">Software, systems &amp; automation.</text>
+<text x="67" y="248" font-family="Segoe UI,Arial,sans-serif" font-size="18" fill="#334D68">Small tools. Clear interfaces. Less friction.</text>
+<text x="67" y="282" font-family="Consolas,Menlo,monospace" font-size="13" letter-spacing=".2" fill="#57708A">PYTHON   /   WINDOWS   /   DEVELOPER TOOLS</text>
+<g>
+  <rect x="814" y="72" width="326" height="228" rx="13" fill="#FFFFFF" stroke="#CAD9E8" stroke-width="1.5"/>
+  <path d="M814 114H1140" stroke="#CAD9E8"/>
+  <circle cx="839" cy="93" r="5" fill="#F17D79"/><circle cx="857" cy="93" r="5" fill="#E5BE67"/><circle cx="875" cy="93" r="5" fill="#168A78"/>
+  <text x="1119" y="99" text-anchor="end" font-family="Consolas,Menlo,monospace" font-size="12" fill="#57708A">build.log</text>
+  <text x="836" y="147" font-family="Consolas,Menlo,monospace" font-size="15" fill="#156CB7">$ build --purposeful</text>
+  <text x="836" y="181" font-family="Consolas,Menlo,monospace" font-size="14" fill="#243A55">01  simplify the workflow</text>
+  <text x="836" y="209" font-family="Consolas,Menlo,monospace" font-size="14" fill="#243A55">02  automate the boring</text>
+  <text x="836" y="237" font-family="Consolas,Menlo,monospace" font-size="14" fill="#243A55">03  ship something useful</text>
+  <text x="836" y="275" font-family="Consolas,Menlo,monospace" font-size="13" fill="#168A78">✓  done, with fewer steps.</text>
+</g>
+</svg>
