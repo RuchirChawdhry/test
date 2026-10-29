@@ -71,54 +71,19 @@ Same four repositories, two visual styles. Both use local SVG assets instead of 
 
 #### B / Gradient project cards
 
-<sub>Richer SVG cards. Switch GitHub's appearance between dark and light to see the matching variants.</sub>
+<sub>Same theme-aware SVG cards, now displayed without a table grid. Each card is a clickable repository link.</sub>
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/RuchirChawdhry/template-python-cli">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="./assets/tables/card-template-python-cli-dark.svg">
-          <source media="(prefers-color-scheme: light)" srcset="./assets/tables/card-template-python-cli-light.svg">
-          <img src="./assets/tables/card-template-python-cli-light.svg" width="100%" alt="template-python-cli: A fast Python CLI foundation with tests and useful defaults.">
-        </picture>
-      </a>
-      <p align="right"><sub><a href="https://github.com/RuchirChawdhry/template-python-cli">VIEW REPOSITORY ↗</a></sub></p>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/RuchirChawdhry/windows-bootstrap">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="./assets/tables/card-windows-bootstrap-dark.svg">
-          <source media="(prefers-color-scheme: light)" srcset="./assets/tables/card-windows-bootstrap-light.svg">
-          <img src="./assets/tables/card-windows-bootstrap-light.svg" width="100%" alt="windows-bootstrap: Repeatable provisioning and configuration for Windows workstations.">
-        </picture>
-      </a>
-      <p align="right"><sub><a href="https://github.com/RuchirChawdhry/windows-bootstrap">VIEW REPOSITORY ↗</a></sub></p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/RuchirChawdhry/scoop-bucket">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="./assets/tables/card-scoop-bucket-dark.svg">
-          <source media="(prefers-color-scheme: light)" srcset="./assets/tables/card-scoop-bucket-light.svg">
-          <img src="./assets/tables/card-scoop-bucket-light.svg" width="100%" alt="scoop-bucket: Package manifests with automated version checks and review-first updates.">
-        </picture>
-      </a>
-      <p align="right"><sub><a href="https://github.com/RuchirChawdhry/scoop-bucket">VIEW REPOSITORY ↗</a></sub></p>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/RuchirChawdhry/ci-workflows">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="./assets/tables/card-ci-workflows-dark.svg">
-          <source media="(prefers-color-scheme: light)" srcset="./assets/tables/card-ci-workflows-light.svg">
-          <img src="./assets/tables/card-ci-workflows-light.svg" width="100%" alt="ci-workflows: Reusable GitHub Actions workflows and shared CI conventions.">
-        </picture>
-      </a>
-      <p align="right"><sub><a href="https://github.com/RuchirChawdhry/ci-workflows">VIEW REPOSITORY ↗</a></sub></p>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <a href="https://github.com/RuchirChawdhry/template-python-cli"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/tables/card-template-python-cli-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/tables/card-template-python-cli-light.svg"><img src="./assets/tables/card-template-python-cli-light.svg" width="48%" alt="template-python-cli: A fast Python CLI foundation with tests and useful defaults."></picture></a>
+&nbsp;
+  <a href="https://github.com/RuchirChawdhry/windows-bootstrap"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/tables/card-windows-bootstrap-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/tables/card-windows-bootstrap-light.svg"><img src="./assets/tables/card-windows-bootstrap-light.svg" width="48%" alt="windows-bootstrap: Repeatable provisioning and configuration for Windows workstations."></picture></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/RuchirChawdhry/scoop-bucket"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/tables/card-scoop-bucket-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/tables/card-scoop-bucket-light.svg"><img src="./assets/tables/card-scoop-bucket-light.svg" width="48%" alt="scoop-bucket: Package manifests with automated version checks and review-first updates."></picture></a>
+&nbsp;
+  <a href="https://github.com/RuchirChawdhry/ci-workflows"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/tables/card-ci-workflows-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/tables/card-ci-workflows-light.svg"><img src="./assets/tables/card-ci-workflows-light.svg" width="48%" alt="ci-workflows: Reusable GitHub Actions workflows and shared CI conventions."></picture></a>
+</p>
 
 <br>
 
