@@ -1,0 +1,24 @@
+name: Python CLI composite integration
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: python-cli-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.11', '3.14.7']
+    uses: RuchirChawdhry/ci-workflows/.github/workflows/python-cli.yml@refactor/python-cli-checks-action
+    with:
+      python-version: ${{ matrix.python-version }}
+      cli-command: markbox
