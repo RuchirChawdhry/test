@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   build:
-    uses: RuchirChawdhry/ci-workflows/.github/workflows/python-build.yml@feat/python-build-ci
+    uses: RuchirChawdhry/ci-workflows/.github/workflows/python-build.yml@36a6996a6919cb7dedcb09a688d3a71c4fb44484
     with:
       python-version: '3.14.7'
       cli-command: markbox
