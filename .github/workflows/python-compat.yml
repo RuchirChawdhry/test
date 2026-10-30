@@ -17,3 +17,4 @@ jobs:
       import-name: markbox
       cli-command: markbox
       test-requirements: pytest
+      explore-unsupported: true
