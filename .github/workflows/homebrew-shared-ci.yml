@@ -1,0 +1,53 @@
+name: Homebrew shared workflow integration
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  macos-build:
+    runs-on: macos-15-intel
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up uv
+        uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+        with:
+          enable-cache: false
+      - name: Build standalone Intel macOS CLI
+        run: |
+          set -euo pipefail
+          uv python install 3.12
+          uv run --python 3.12 --with pyinstaller pyinstaller \
+            --noconfirm --clean --onefile --name markbox \
+            --distpath dist/macos scripts/markbox_entry.py
+          ./dist/macos/markbox --help
+          mkdir -p dist/release
+          COPYFILE_DISABLE=1 tar -czf dist/release/markbox-macos-x64.tar.gz \
+            -C dist/macos markbox
+      - name: Upload tested archive
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: markbox-macos-intel
+          path: dist/release/markbox-macos-x64.tar.gz
+          if-no-files-found: error
+          retention-days: 7
+
+  homebrew:
+    needs: macos-build
+    uses: RuchirChawdhry/ci-workflows/.github/workflows/homebrew-ci.yml@feat/homebrew-ci
+    with:
+      artifact-name: markbox-macos-intel
+      archive-path: markbox-macos-x64.tar.gz
+      app-name: markbox
+      version: '0.1.0'
+      release-url: https://github.com/RuchirChawdhry/test/releases/download/v0.1.0/markbox-macos-x64.tar.gz
+      homepage: https://github.com/RuchirChawdhry/test
+      description: A portable bookmark manager
+      architecture: x86_64
