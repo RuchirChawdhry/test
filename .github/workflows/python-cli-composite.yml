@@ -18,7 +18,7 @@ jobs:
       fail-fast: false
       matrix:
         python-version: ['3.11', '3.14.7']
-    uses: RuchirChawdhry/ci-workflows/.github/workflows/python-cli.yml@refactor/python-cli-checks-action
+    uses: RuchirChawdhry/ci-workflows/.github/workflows/python-cli.yml@95f30d82141c7ddafdc2ec9cc3d66a4f25b5c608
     with:
       python-version: ${{ matrix.python-version }}
       cli-command: markbox
