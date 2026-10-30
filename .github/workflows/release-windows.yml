@@ -86,3 +86,18 @@ jobs:
             gh release create "$GITHUB_REF_NAME" "${assets[@]}" --verify-tag \
               --title "$GITHUB_REF_NAME" --generate-notes --repo "$GITHUB_REPOSITORY"
           fi
+
+  scoop_shared:
+    name: Test central Scoop CI
+    needs: build_windows
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    uses: RuchirChawdhry/ci-workflows/.github/workflows/scoop-ci.yml@feat/scoop-ci
+    with:
+      artifact-name: windows-portable-x64
+      asset-path: windows/markbox.exe
+      app-name: markbox
+      version: '0.1.0'
+      release-url: https://github.com/RuchirChawdhry/test/releases/download/v0.1.0/markbox.exe
+      homepage: https://github.com/RuchirChawdhry/test
+      description: A tiny YAML-backed bookmark manager
+      help-argument: --help
