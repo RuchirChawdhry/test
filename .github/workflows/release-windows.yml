@@ -91,7 +91,7 @@ jobs:
     name: Test central Scoop CI
     needs: build_windows
     if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
-    uses: RuchirChawdhry/ci-workflows/.github/workflows/scoop-ci.yml@feat/scoop-ci
+    uses: RuchirChawdhry/ci-workflows/.github/workflows/scoop-ci.yml@eb1329051540e222eab461aba82a95337479ab7f
     with:
       artifact-name: windows-portable-x64
       asset-path: windows/markbox.exe
