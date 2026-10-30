@@ -41,7 +41,7 @@ jobs:
 
   homebrew:
     needs: macos-build
-    uses: RuchirChawdhry/ci-workflows/.github/workflows/homebrew-ci.yml@feat/homebrew-ci
+    uses: RuchirChawdhry/ci-workflows/.github/workflows/homebrew-ci.yml@a6727bdfd72443594e2550f291508682e78d62cb
     with:
       artifact-name: markbox-macos-intel
       archive-path: markbox-macos-x64.tar.gz
