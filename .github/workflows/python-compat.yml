@@ -1,5 +1,8 @@
 name: Python compatibility explorer integration
 
+# Expected outcome: 3.9/3.10 fail due datetime.UTC; 3.11+ pass.
+# Temporary branch only, using the ci-workflows feature ref.
+
 on:
   pull_request:
     paths:
