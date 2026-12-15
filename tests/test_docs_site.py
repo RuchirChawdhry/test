@@ -1,6 +1,6 @@
 """Static, low-cost checks for the separate Windows Starlight theme experiment."""
-from pathlib import Path
 import json
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs-site"
