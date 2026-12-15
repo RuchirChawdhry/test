@@ -1,0 +1,43 @@
+---
+title: Windows Toolkit
+description: Explore a WinUI 3/Fluent 2-inspired documentation design for Windows utilities.
+template: doc
+---
+
+import ToolPreview from '../../components/ToolPreview.astro';
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+<div class="win-landing-head">
+  <span class="win-kicker"><span class="win-kicker-dot"></span> WINDOWS TOOLING / DESIGN LAB</span>
+  <h2>Documentation that feels at home on Windows.</h2>
+  <p>A Starlight design experiment for developer utilities, shell tools and native Windows apps. Familiar navigation, calm surfaces, readable code and a distinctive Fluent-inspired visual identity.</p>
+</div>
+
+<ToolPreview />
+
+<div class="win-spec-row">
+  <div class="win-spec-card"><strong>Native-feeling typography</strong><span>Segoe UI Variable for prose; Cascadia Code for terminal and API examples.</span></div>
+  <div class="win-spec-card"><strong>Windows 11 language</strong><span>Layered surfaces, blue selection indicators, quiet borders and soft corners.</span></div>
+  <div class="win-spec-card"><strong>Docs-first behavior</strong><span>Starlight search, responsive navigation, light/dark modes and accessible code samples.</span></div>
+</div>
+
+## Explore the documentation
+
+<CardGrid>
+  <Card title="WinUI 3 foundations" icon="puzzle" href="./guides/winui3/">
+    A practical overview of Windows App SDK concepts, controls and XAML layout.
+  </Card>
+  <Card title="File search & USN" icon="search" href="./guides/file-search/">
+    Architecture notes for high-performance file metadata indexing.
+  </Card>
+  <Card title="Shell integration" icon="setting" href="./guides/shell-integration/">
+    Context menus, URI schemes and system integration entry points.
+  </Card>
+  <Card title="PowerShell reference" icon="document" href="./reference/powershell/">
+    Copy-ready commands showing how dense reference pages behave.
+  </Card>
+</CardGrid>
+
+:::note[About this experiment]
+This is a web documentation theme inspired by Fluent 2 and WinUI 3. It does **not** use native WinUI controls, system backdrop materials or Windows APIs. The application illustration above is not interactive.
+:::
