@@ -36,3 +36,7 @@ uv run ruff check .
 The code separates the storage/domain operations (`src/markbox/store.py`) from the terminal interface (`src/markbox/cli.py`). The acceptance tests were committed **before** implementation as a simple test-driven development demonstration.
 
 Data is written with an atomic replace to avoid partially written files. This example is intended for single-process use, not simultaneous writers.
+
+## Windows UI documentation experiment
+
+A separate [WinUI 3-inspired Starlight documentation prototype](docs-site/README.md) lives in `docs-site/`. It does not alter the Markbox CLI. Run `cd docs-site && npm ci && npm run dev` with Node.js 24+ to preview the design locally.
