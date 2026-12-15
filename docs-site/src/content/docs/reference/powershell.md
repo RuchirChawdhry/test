@@ -7,7 +7,7 @@ This page stress-tests code blocks, tabular data, admonitions and inline command
 
 ## Inspect processes
 
-~~~powershell title="Top processes by working set"
+~~~powershell title="PowerShell — processes" frame="terminal"
 Get-Process |
   Sort-Object WorkingSet64 -Descending |
   Select-Object -First 10 ProcessName, Id, WorkingSet64
@@ -15,13 +15,13 @@ Get-Process |
 
 ## Find a command
 
-~~~powershell title="Commands for Windows services"
+~~~powershell title="PowerShell — services" frame="terminal"
 Get-Command -Noun Service | Select-Object Name, Source
 ~~~
 
 ## List scheduled tasks
 
-~~~powershell title="Visible scheduled tasks"
+~~~powershell title="PowerShell — scheduled tasks" frame="terminal"
 Get-ScheduledTask |
   Select-Object -First 20 TaskName, TaskPath, State
 ~~~

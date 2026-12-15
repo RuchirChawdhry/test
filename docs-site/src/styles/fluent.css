@@ -27,6 +27,13 @@
   --win-muted: #b1b9c8;
   --win-selection: rgb(110 183 255 / 16%);
   --win-shadow: 0 22px 65px rgb(0 0 0 / 31%);
+  --win-code-bg: #111316;
+  --win-code-ink: #e9eef6;
+  --win-code-tabbar: #202329;
+  --win-code-tab: #2d323b;
+  --win-code-border: rgb(207 226 252 / 15%);
+  --win-code-accent: #68b7ff;
+  --win-code-shadow: 0 13px 33px rgb(0 0 0 / 27%);
   color-scheme: dark;
 }
 :root[data-theme='light'] {
@@ -49,6 +56,13 @@
   --win-muted: #526175;
   --win-selection: rgb(0 103 192 / 10%);
   --win-shadow: 0 22px 65px rgb(36 68 115 / 13%);
+  --win-code-bg: #fbfcfe;
+  --win-code-ink: #182536;
+  --win-code-tabbar: #e9edf4;
+  --win-code-tab: #fbfcfe;
+  --win-code-border: rgb(38 61 95 / 21%);
+  --win-code-accent: #0067c0;
+  --win-code-shadow: 0 13px 35px rgb(48 71 112 / 12%);
   color-scheme: light;
 }
 html { scroll-behavior: smooth; }
@@ -86,7 +100,118 @@ header.header {
 }
 .sl-markdown-content .starlight-aside { border-radius: 10px; }
 .sl-markdown-content table { border-radius: 8px; overflow: hidden; }
-.sl-markdown-content .expressive-code { --ec-brdRad: 8px; }
+/* The actual code viewer uses Starlight's built-in Expressive Code renderer.
+ * Frame tabs and terminal headers are real EC chrome; caption glyphs are
+ * CSS-only decoration, not extra fake clickable controls. */
+.sl-markdown-content .expressive-code {
+  margin-block: 1.5rem 1.9rem;
+  --ec-brdRad: 11px;
+}
+.expressive-code .frame {
+  border-radius: 12px !important;
+  box-shadow: var(--win-code-shadow) !important;
+  transition: box-shadow .18s ease;
+}
+.expressive-code .frame:hover {
+  box-shadow: var(--win-code-shadow), 0 0 0 1px var(--win-code-border) !important;
+}
+.expressive-code .frame pre {
+  scrollbar-width: thin;
+  scrollbar-color: var(--win-code-border) transparent;
+}
+.expressive-code .frame .header {
+  min-height: 42px;
+  color: var(--win-code-ink);
+  font-family: 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+  font-weight: 500;
+}
+.expressive-code .frame.has-title:not(.is-terminal) .header {
+  align-items: center;
+  padding-inline-end: 6rem;
+}
+.expressive-code .frame.has-title:not(.is-terminal) .header .title {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 34px;
+  font-size: .77rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.expressive-code .frame.has-title:not(.is-terminal) .header .title::before {
+  content: '◇';
+  color: var(--win-code-accent);
+  font: 800 1.02rem/1 'Segoe UI Symbol', sans-serif;
+}
+/* Standard Windows caption-button silhouettes, decorative only. */
+.expressive-code .frame.has-title:not(.is-terminal) .header::after {
+  content: '−    □    ×';
+  position: absolute;
+  inset-inline-end: .8rem;
+  top: 0;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  white-space: pre;
+  color: var(--win-code-ink);
+  opacity: .58;
+  font: 400 .86rem/1 'Segoe UI Symbol', 'Segoe UI', sans-serif;
+  pointer-events: none;
+}
+.expressive-code .frame.is-terminal .header {
+  justify-content: flex-start;
+  padding-inline-start: 1rem;
+  padding-inline-end: 5.3rem;
+  font-size: .77rem;
+  font-weight: 600;
+  min-height: 42px;
+}
+.expressive-code .frame.is-terminal .header::before {
+  content: '❯_';
+  position: static;
+  opacity: 1;
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  width: 1.85rem;
+  height: 1.35rem;
+  background: var(--win-code-accent);
+  color: var(--win-code-tabbar);
+  border-radius: 4px;
+  margin-inline-end: .65rem;
+  justify-content: center;
+  font: 750 .7rem/1 'Cascadia Code', Consolas, monospace;
+  mask: none;
+  -webkit-mask: none;
+}
+/* Terminal text title remains in the DOM; only simulated caption icons
+ * are added as decoration, so screen readers see no bogus buttons. */
+.expressive-code .frame.is-terminal .header .title::after {
+  content: '−    □    ×';
+  position: absolute;
+  inset-inline-end: .7rem;
+  top: 0;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  white-space: pre;
+  font: 400 .86rem/1 'Segoe UI Symbol', 'Segoe UI', sans-serif;
+  opacity: .58;
+  pointer-events: none;
+}
+.expressive-code .frame .copy button {
+  border-radius: 6px;
+  outline-offset: 2px;
+}
+.expressive-code .frame .copy button:focus-visible {
+  outline: 2px solid var(--win-code-accent);
+}
+@media (max-width: 36rem) {
+  .expressive-code .frame.has-title:not(.is-terminal) .header::after,
+  .expressive-code .frame.is-terminal .header .title::after { display: none; }
+  .expressive-code .frame.has-title:not(.is-terminal) .header { padding-inline-end: 0; }
+  .expressive-code .frame.is-terminal .header { padding-inline-end: .6rem; }
+}
 :is(a, button, input, select, summary):focus-visible {
   outline: 2px solid var(--win-accent);
   outline-offset: 3px;
