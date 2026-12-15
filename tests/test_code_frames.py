@@ -14,7 +14,7 @@ def test_expressive_code_uses_windows_editor_and_terminal_styles():
     assert "terminalTitlebarBackground" in config
     assert "showCopyToClipboardButton: false" not in config
     for token in ("--win-code-bg", "--win-code-tabbar", "--win-code-accent"):
-        assert css.count(token) >= 3
+        assert css.count(token) >= 2  # Defined once for each color theme
     assert ".expressive-code .frame.has-title:not(.is-terminal)" in css
     assert ".expressive-code .frame.is-terminal" in css
 
