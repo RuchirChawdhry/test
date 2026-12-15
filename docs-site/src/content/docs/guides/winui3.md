@@ -9,16 +9,24 @@ WinUI 3 is Microsoft's modern native UI framework for Windows desktop apps. It u
 
 Typical app structures use a `Window`, navigation and content regions, reusable `Page` views, and resource dictionaries for styling. Use built-in layout panels wherever possible rather than calculating pixel positions.
 
-~~~xml title="Illustrative XAML layout"
-<Grid RowDefinitions="Auto,*">
-    <TextBlock Text="System tools" Style="{ThemeResource TitleTextBlockStyle}" />
-    <NavigationView Grid.Row="1" PaneDisplayMode="Left">
-        <NavigationView.MenuItems>
-            <NavigationViewItem Content="Overview" Icon="Home" />
-            <NavigationViewItem Content="Commands" Icon="AllApps" />
-        </NavigationView.MenuItems>
-    </NavigationView>
-</Grid>
+The example below should feel like opening an actual XAML file in a Windows code editor. The filename appears in the editor-style tab above the code.
+
+~~~xml title="MainPage.xaml" frame="code"
+<Page
+    x:Class="Toolkit.Views.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid RowDefinitions="Auto,*">
+        <TextBlock Text="System tools"
+                   Style="{ThemeResource TitleTextBlockStyle}" />
+        <NavigationView Grid.Row="1" PaneDisplayMode="Left">
+            <NavigationView.MenuItems>
+                <NavigationViewItem Content="Overview" Icon="Home" />
+                <NavigationViewItem Content="Commands" Icon="AllApps" />
+            </NavigationView.MenuItems>
+        </NavigationView>
+    </Grid>
+</Page>
 ~~~
 
 ## Documentation patterns
