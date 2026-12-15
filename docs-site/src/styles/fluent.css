@@ -26,6 +26,7 @@
   --win-ink: #f5f7fc;
   --win-muted: #b1b9c8;
   --win-selection: rgb(110 183 255 / 16%);
+  --win-nav-selected-fg: #f2f8ff;
   --win-shadow: 0 22px 65px rgb(0 0 0 / 31%);
   --win-code-bg: #111316;
   --win-code-ink: #e9eef6;
@@ -55,6 +56,7 @@
   --win-ink: #182335;
   --win-muted: #526175;
   --win-selection: rgb(0 103 192 / 10%);
+  --win-nav-selected-fg: #123a62;
   --win-shadow: 0 22px 65px rgb(36 68 115 / 13%);
   --win-code-bg: #fbfcfe;
   --win-code-ink: #182536;
@@ -80,10 +82,20 @@ header.header {
   border-radius: 6px;
   transition: background-color .16s ease;
 }
-.sidebar-content a[aria-current='page'] {
+/* Starlight's default active-link foreground assumes a filled accent
+ * background. Our light Fluent selection fill is intentionally translucent,
+ * so provide a separate high-contrast foreground in BOTH color themes.
+ * Keep that foreground on hover, keyboard focus, and nested link text. */
+:root .sidebar-content a[aria-current='page'],
+:root .sidebar-content a[aria-current='page']:hover,
+:root .sidebar-content a[aria-current='page']:focus-visible {
+  color: var(--win-nav-selected-fg);
   border-inline-start-color: var(--win-accent);
   background: var(--win-selection);
   font-weight: 650;
+}
+:root .sidebar-content a[aria-current='page'] span {
+  color: inherit;
 }
 .sidebar-content a:hover { background: var(--win-selection); }
 .sl-markdown-content :is(h1, h2, h3) { letter-spacing: -.027em; }
