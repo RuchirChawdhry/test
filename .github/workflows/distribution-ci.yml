@@ -1,0 +1,16 @@
+name: Python distribution integration
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: RuchirChawdhry/ci-workflows/.github/workflows/python-build.yml@dc71546064746dff4d75c83a4bd9346989175da7
+    with:
+      python-version: '3.14.7'
+      cli-command: markbox
