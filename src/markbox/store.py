@@ -56,9 +56,7 @@ def _write_bookmarks(path: Path, entries: list[dict]) -> None:
             temporary.unlink(missing_ok=True)
 
 
-def add_bookmark(
-    path: Path, url: str, *, title: str = "", tags: list[str] | None = None
-) -> dict:
+def add_bookmark(path: Path, url: str, *, title: str = "", tags: list[str] | None = None) -> dict:
     """Validate, add and persist a bookmark. Preserve insertion order."""
     url = url.strip()
     try:
