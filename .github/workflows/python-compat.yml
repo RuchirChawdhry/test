@@ -1,0 +1,23 @@
+name: Python compatibility explorer integration
+
+# Expected outcome: 3.9/3.10 fail due datetime.UTC; 3.11+ pass.
+# Temporary branch only, using the ci-workflows feature ref.
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/python-compat.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  explore:
+    uses: RuchirChawdhry/ci-workflows/.github/workflows/python-compat.yml@feat/python-compat-explorer
+    with:
+      versions-json: '["3.9","3.10","3.11","3.12","3.13","3.14","3.15"]'
+      import-name: markbox
+      cli-command: markbox
+      test-requirements: pytest
+      explore-unsupported: true
